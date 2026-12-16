@@ -37,6 +37,12 @@ To use it from any laptop:
 - View summary, suggested focus, ongoing items, calendar, tag bars, keyword cloud, and mood trajectory.
 - Store locally by default, or sync to your account after Firebase setup.
 
+## Bubbly
+
+Open **Bubbly** from the agenda to save friends, contact details, notes, and optional Gregorian or Chinese lunar birthdays. Set a keep-in-touch interval and use **Connect today** after catching up. The **Time to connect** filter shows check-ins that are due. Reminders appear inside the app; no email or push notifications are sent. Friends sync with the same signed-in account and can be edited or deleted.
+
+Bubbly uses a pink world map with dots at saved city coordinates and draggable names. Name colors match by city; the key below the map shows each location's color. City locations do not create links. Edit a friend and select **Knows** to add or remove mutual connections; add comma-separated groups and optionally enable **Group links** to show dashed links between names. You can also filter by group. Click a dot or name for details; a red dot means a check-in is due. **Connect today** returns the dot to pink without changing the name's city color. Choose locations with city search and select any combination of WeChat, Instagram, WhatsApp, and Phone. No handles or phone numbers are required. Location search sends only the city query to Open-Meteo/GeoNames. The detailed world map is bundled from Natural Earth via world-atlas. Friends without a location appear in Unplaced; List view remains available.
+
 ## Hidden Notes
 
 - Click the date/mood box three times to open a small moment journal.

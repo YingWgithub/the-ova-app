@@ -902,6 +902,15 @@ select:focus {
   padding: 2px 2px 16px;
 }
 
+.network-link {
+  display: inline-block;
+  margin: 0;
+  justify-self: end;
+  color: #a34d72;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
 .account-panel {
   display: grid;
   gap: 4px;

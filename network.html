@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubbly | the Ova app</title>
+  <link rel="stylesheet" href="network.css?v=hairline-links-2" />
+</head>
+<body>
+  <main>
+    <header>
+      <a href="index.html">&larr; the Ova app</a>
+      <div class="account"><span id="accountStatus" role="status">Connecting...</span><button id="retry" hidden>Retry</button></div>
+    </header>
+    <section class="page-heading">
+      <div><h1>Bubbly</h1><p id="overview" aria-live="polite"></p></div>
+      <button id="addFriend" class="primary" disabled>+ Friend</button>
+    </section>
+    <section class="toolbar" aria-label="Filter friends">
+      <input id="search" type="search" placeholder="Find a friend..." aria-label="Search friends" />
+      <select id="filter" aria-label="Filter friends">
+        <option value="all">All friends</option><option value="due">Time to connect</option><option value="birthdays">Birthdays in 30 days</option>
+      </select>
+      <select id="groupFilter" aria-label="Filter by group"><option value="">All groups</option></select>
+      <div class="view-switch" role="group" aria-label="Bubbly view"><button id="mapView" aria-pressed="true">Map</button><button id="listView" aria-pressed="false">List</button></div>
+    </section>
+    <p id="message" role="status"></p>
+    <section id="mapSection" aria-label="Bubbly friend map">
+      <div class="map-toolbar"><div class="map-legend"><span><i></i>Not due</span><span><i class="red"></i>Time to connect</span><label class="checkbox"><input id="showGroupLinks" type="checkbox" />Group links</label></div><div class="map-controls"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button><button id="resetMap">Reset view</button></div></div>
+      <svg id="networkMap" viewBox="0 0 1100 650" aria-label="World map of friends"></svg>
+      <div id="locationColors" class="location-colors" aria-label="Name colors by city"></div>
+      <p id="mapEmpty" hidden>No friends yet.</p>
+      <div class="map-credit"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo / GeoNames</a></div>
+    </section>
+    <section id="friends" aria-label="Friends" hidden></section>
+    <aside id="friendDetails" aria-label="Friend details" hidden><div class="details-heading"><h2>Friend</h2><button id="closeDetails" aria-label="Close details" title="Close details">&times;</button></div><div id="detailsContent"></div></aside>
+  </main>
+  <dialog id="editor">
+    <form id="friendForm">
+      <div class="dialog-heading"><h2 id="editorTitle">New friend</h2><button type="button" id="closeEditor" title="Close" aria-label="Close">&times;</button></div>
+      <input id="friendId" type="hidden" />
+      <label>Name<input id="name" required maxlength="120" autocomplete="name" /></label>
+      <div class="location-field"><label for="locationSearch">Location</label><div class="location-search"><input id="locationSearch" type="search" placeholder="City or town" autocomplete="off" maxlength="160" /><button id="findLocation" type="button">Find</button></div><div id="locationResults" aria-label="Location matches"></div><div class="location-selection"><span id="locationSelected"></span><button id="clearLocation" type="button" hidden aria-label="Remove location" title="Remove location">&times;</button></div><p id="locationStatus" role="status"></p></div>
+      <fieldset class="communication"><legend>Communication</legend><div class="channel-options">
+        <label><input type="checkbox" name="channels" value="WeChat" /><span>WeChat</span></label>
+        <label><input type="checkbox" name="channels" value="Instagram" /><span>Instagram</span></label>
+        <label><input type="checkbox" name="channels" value="WhatsApp" /><span>WhatsApp</span></label>
+        <label><input type="checkbox" name="channels" value="Phone" /><span>Phone</span></label>
+      </div></fieldset>
+      <label>Notes<textarea id="notes" rows="3" maxlength="5000" placeholder="Interests, shared memories, things to follow up on..."></textarea></label>
+      <label>Groups<input id="groups" maxlength="500" placeholder="Family, University, Work..." /><small>Separate groups with commas.</small></label>
+      <fieldset><legend>Knows</legend><div id="connectionOptions" class="connection-options"></div></fieldset>
+      <div class="form-row">
+        <label>Keep in touch<select id="interval"><option value="0">No schedule</option><option value="7">Every week</option><option value="14">Every 2 weeks</option><option value="30" selected>Every 30 days</option><option value="60">Every 60 days</option><option value="90">Every 90 days</option><option value="180">Every 6 months (180 days)</option><option value="365">Every year (365 days)</option></select></label>
+        <label>Last connected<input id="lastContact" type="date" /></label>
+      </div>
+      <fieldset><legend>Birthday <span>(optional)</span></legend>
+        <select id="calendar" aria-label="Birthday calendar"><option value="none">No birthday</option><option value="solar">Gregorian</option><option value="lunar">Chinese lunar</option></select>
+        <label id="solarFields" hidden>Birth date<input id="birthDate" type="date" /></label>
+        <div id="lunarFields" hidden>
+          <div class="form-row lunar-row">
+            <label>Year<input id="birthYear" type="number" min="1900" max="2100" /></label>
+            <label>Month<input id="birthMonth" type="number" min="1" max="12" /></label>
+            <label>Day<input id="birthDay" type="number" min="1" max="30" /></label>
+          </div>
+          <label class="checkbox"><input id="leapMonth" type="checkbox" />Leap month</label>
+          <small>Uses the regular month when the leap month is absent, and the last day for shorter months.</small>
+        </div>
+      </fieldset>
+      <p id="formError" role="alert"></p>
+      <footer><button type="button" id="deleteFriend" class="danger" hidden>Delete friend</button><button type="submit" class="primary" id="saveFriend">Save</button></footer>
+    </form>
+  </dialog>
+  <script src="firebase-config.js"></script>
+  <script src="vendor/lunar-javascript/lunar.js?v=1.7.7"></script>
+  <script src="birthday-calendar.js?v=1"></script>
+  <script src="vendor/d3/dist/d3.min.js"></script>
+  <script src="vendor/topojson/dist/topojson-client.min.js"></script>
+  <script src="vendor/world-atlas/world.js?v=10m"></script>
+  <script src="network-map.js?v=spaced-names-1"></script>
+  <script src="network.js?v=bubbly-1"></script>
+</body>
+</html>
